@@ -1,0 +1,1207 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compréhension orale : Définir ses objectifs de plaidoyer (2AS - FLE)</title>
+  <style>
+    /* ==========================================================================
+       VARIABLES & DESIGN TOKENS (Palette pédagogique moderne et accessible)
+       ========================================================================== */
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --warning-text: #92400e;
+      --border-color: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.1);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* ==========================================================================
+       RÉINITIALISATION & BASE
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding-bottom: 4rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       BARRE DE PROGRESSION COLLANTE (STICKY TOP BAR)
+       ========================================================================== */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.75rem 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sticky-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .progress-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid var(--primary-border);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* ==========================================================================
+       CONTENEUR PRINCIPAL & EN-TÊTE PÉDAGOGIQUE
+       ========================================================================== */
+    .container {
+      max-width: 860px;
+      margin: 1.75rem auto 0;
+      padding: 0 1rem;
+    }
+
+    .pedagogical-header {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pedagogical-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    .level-tag {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .main-title {
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+      margin-bottom: 0.35rem;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .consigne-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      color: #1e3a8a;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .consigne-icon {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      color: var(--primary);
+    }
+
+    /* ==========================================================================
+       SECTION VIDÉO OPTIONNELLE
+       ========================================================================== */
+    .video-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.75rem;
+    }
+
+    .video-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .video-info {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 600;
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .video-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-outline {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
+
+    .btn-outline:hover {
+      background: #eef2f6;
+      border-color: #cbd5e1;
+    }
+
+    .btn-youtube {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .btn-youtube:hover {
+      background: #fee2e2;
+    }
+
+    .video-embed-wrapper {
+      display: none;
+      margin-top: 1.25rem;
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* Ratio 16:9 */
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #0f172a;
+      border: 1px solid var(--border-color);
+    }
+
+    .video-embed-wrapper.open {
+      display: block;
+    }
+
+    .video-embed-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       BANDEAU DE RÉSULTATS FINAUX (CACHÉ AVANT VALIDATION)
+       ========================================================================== */
+    .results-banner {
+      display: none;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+      border: 2px solid var(--primary);
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      animation: fadeInDown 0.4s ease;
+    }
+
+    .results-banner.visible {
+      display: block;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .score-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-light);
+      border: 4px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .score-circle.excellent {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .score-circle.average {
+      background: var(--warning-bg);
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+
+    .score-circle.low {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .score-fraction {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-percent {
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .results-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+      color: #0f172a;
+    }
+
+    .results-message {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 1.25rem;
+      font-size: 0.98rem;
+    }
+
+    /* ==========================================================================
+       CARTES DE QUESTIONS
+       ========================================================================== */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .question-card.answered {
+      border-color: #cbd5e1;
+    }
+
+    .question-card.unanswered-warning {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+    }
+
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .question-number {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .timestamp-badge {
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .timestamp-badge.visible {
+      display: inline-flex;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 1.15rem;
+    }
+
+    /* ==========================================================================
+       OPTIONS DE RÉPONSE (A, B, C, D)
+       ========================================================================== */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+    }
+
+    .option-label {
+      flex: 1;
+    }
+
+    .option-status-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* État sélectionné avant validation */
+    .option-btn.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* États verrouillés après validation */
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct-answer {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-btn.correct-answer .option-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.correct-answer .option-status-tag {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .option-btn.wrong-answer {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong-answer .option-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong-answer .option-status-tag {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    /* ==========================================================================
+       EXPLICATION PÉDAGOGIQUE (AFFICHEE APRÈS VALIDATION)
+       ========================================================================== */
+    .explanation-box {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--accent);
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .explanation-box.visible {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .explanation-title {
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* ==========================================================================
+       ZONE D'ACTION FINALE & MESSAGE D'ALERTE DOUX
+       ========================================================================== */
+    .footer-actions {
+      margin-top: 2rem;
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .validation-notice {
+      display: none;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      color: var(--warning-text);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      width: 100%;
+    }
+
+    .validation-notice.visible {
+      display: block;
+    }
+
+    .btn-primary-large {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 1.05rem;
+      padding: 0.9rem 2rem;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .btn-primary-large:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-restart {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 1rem;
+      padding: 0.85rem 1.75rem;
+    }
+
+    .btn-restart:hover {
+      background: #1e293b;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE MOBILE
+       ========================================================================== */
+    @media (max-width: 600px) {
+      .pedagogical-header,
+      .question-card,
+      .video-card {
+        padding: 1.15rem;
+      }
+
+      .option-btn {
+        padding: 0.75rem 0.85rem;
+        font-size: 0.94rem;
+      }
+
+      .option-status-tag {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barre de progression fixe en haut de l'écran -->
+  <header class="sticky-header">
+    <div class="sticky-inner">
+      <div class="progress-meta">
+        <span>Progression de l'activité</span>
+        <span class="progress-badge" id="progressCounter">0 / 10 répondues</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- En-tête pédagogique -->
+    <section class="pedagogical-header">
+      <span class="level-tag">BSF Campus • Plaidoyer</span>
+      <h1 class="main-title">Compréhension orale : Définir ses objectifs de plaidoyer</h1>
+      <p class="subtitle">Activité interactive — Niveau 2AS (FLE)</p>
+
+      <div class="consigne-box">
+        <svg class="consigne-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <div>
+          <strong>Consigne :</strong> Visionnez attentivement la vidéo puis choisissez la bonne réponse pour chaque question.
+        </div>
+      </div>
+    </section>
+
+    <!-- Encart support vidéo -->
+    <section class="video-card" aria-label="Support vidéo">
+      <div class="video-controls">
+        <div class="video-info">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span>Support audio-visuel : <em>Définir ses objectifs de plaidoyer</em> (05:13)</span>
+        </div>
+        <div class="video-buttons">
+          <button type="button" class="btn btn-outline" id="toggleVideoBtn" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+            <span id="toggleVideoText">Afficher la vidéo</span>
+          </button>
+          <a href="https://youtu.be/8HI67teuyT8" target="_blank" rel="noopener noreferrer" class="btn btn-youtube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span>Ouvrir sur YouTube</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="video-embed-wrapper" id="videoEmbedWrapper">
+        <iframe
+          id="youtubeIframe"
+          src=""
+          title="Définir ses objectifs de plaidoyer - BSF Campus"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Bandeau de score global (affiché après validation) -->
+    <section class="results-banner" id="resultsBanner" aria-live="polite">
+      <div class="score-circle" id="scoreCircle">
+        <span class="score-fraction" id="scoreFraction">0/10</span>
+        <span class="score-percent" id="scorePercent">0 %</span>
+      </div>
+      <h2 class="results-title" id="resultsTitle">Bilan de votre compréhension orale</h2>
+      <p class="results-message" id="resultsMessage"></p>
+      <button type="button" class="btn btn-restart" id="topRestartBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+        <span>Recommencer l'activité</span>
+      </button>
+    </section>
+
+    <!-- Liste des 10 questions chronologiques -->
+    <section class="questions-list" id="questionsContainer" aria-label="Questions du QCM">
+      <!-- Généré dynamiquement par JavaScript -->
+    </section>
+
+    <!-- Bouton de validation finale -->
+    <section class="footer-actions" id="footerActions">
+      <div class="validation-notice" id="validationNotice" role="alert">
+        Veuillez répondre à toutes les questions avant de valider votre activité. Les questions manquantes sont encadrées en orange.
+      </div>
+      <button type="button" class="btn btn-primary-large" id="submitBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>Valider et voir la correction</span>
+      </button>
+      <button type="button" class="btn btn-restart" id="bottomRestartBtn" style="display: none;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+        <span>Recommencer l'activité</span>
+      </button>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * Données pédagogiques du QCM : 10 questions strictement ordonnées
+     * selon l'avancement chronologique dans la vidéo de BSF Campus.
+     */
+    const quizData = [
+      {
+        id: 1,
+        timestamp: "00:23",
+        question: "Quel rôle joue l'objectif global dans la construction d'un projet de plaidoyer ?",
+        options: [
+          "Éviter de fixer une limite de temps",
+          "Orienter le changement attendu",
+          "Limiter l'ambition à court terme",
+          "Remplacer toutes les étapes intermédiaires"
+        ],
+        correctIndex: 1,
+        explanation: "L'objectif global formule clairement le changement de politique ou de financement souhaité auprès des décideurs pour garantir la pérennité du service."
+      },
+      {
+        id: 2,
+        timestamp: "00:35",
+        question: "Selon la vidéo, quel est le véritable but qu'il faut chercher à pérenniser lorsqu'on mène un plaidoyer pour une bibliothèque ?",
+        options: [
+          "Les services rendus à la communauté",
+          "Le salaire du personnel technique",
+          "Le nombre d'ouvrages papier",
+          "Les murs du bâtiment municipal"
+        ],
+        correctIndex: 0,
+        explanation: "Le plaidoyer vise d'abord l'utilité concrète de la bibliothèque pour les usagers, plutôt que la simple survie administrative de la structure."
+      },
+      {
+        id: 3,
+        timestamp: "00:57",
+        question: "Lorsqu'on cherche à formuler l'objectif global d'un plaidoyer, quelle question aide d'abord à identifier les freins actuels de la bibliothèque ?",
+        options: [
+          "Qu'est-ce qui empêche de répondre au besoin ?",
+          "Quels partenaires privés faut-il contacter d'abord ?",
+          "Quel calendrier faut-il publier en ligne ?",
+          "Combien de livres faut-il acheter chaque mois ?"
+        ],
+        correctIndex: 0,
+        explanation: "Cette question diagnostique permet de repérer les obstacles concrets (matériel obsolète, connexion lente) qui freinent le service rendu aux usagers."
+      },
+      {
+        id: 4,
+        timestamp: "01:45",
+        question: "Dans l'exemple sur l'accès à Internet, quelle mesure relève de l'organisation interne plutôt que d'une décision budgétaire externe ?",
+        options: [
+          "Supprimer l'accès gratuit à Internet",
+          "Voter une hausse du budget annuel",
+          "Définir un planning de mises à jour",
+          "Remplacer tous les bâtiments communaux"
+        ],
+        correctIndex: 2,
+        explanation: "La mise en place de procédures internes et d'un planning de suivi des mises à jour relève du fonctionnement de l'équipe, sans nécessiter l'accord des décideurs."
+      },
+      {
+        id: 5,
+        timestamp: "01:51",
+        question: "Dans l'exemple sur l'accès à Internet, quelle action relève directement des décideurs politiques ou budgétaires ?",
+        options: [
+          "Augmenter le budget annuel",
+          "Organiser un planning interne",
+          "Former les lecteurs débutants",
+          "Installer de nouveaux câbles"
+        ],
+        correctIndex: 0,
+        explanation: "L'allocation de ressources financières supplémentaires dépend de la décision des autorités locales pour soutenir l'équipement et la maintenance."
+      },
+      {
+        id: 6,
+        timestamp: "02:09",
+        question: "Quel pourcentage d'augmentation budgétaire et quelle échéance illustrent l'objectif global dans l'exemple de la vidéo ?",
+        options: [
+          "Une hausse de 2 % d'ici juin",
+          "Une hausse de 20 % d'ici mars",
+          "Une hausse de 10 % d'ici décembre",
+          "Une hausse de 5 % d'ici septembre"
+        ],
+        correctIndex: 0,
+        explanation: "La vidéo chiffre et date précisément l'objectif global : convaincre les autorités locales d'augmenter le budget de 2 % d'ici juin de l'année prochaine."
+      },
+      {
+        id: 7,
+        timestamp: "02:40",
+        question: "À quelle image la vidéo compare-t-elle le passage de l'objectif global aux objectifs spécifiques ?",
+        options: [
+          "La préparation d'un repas",
+          "La plantation d'une forêt",
+          "La course d'un marathonien",
+          "La construction d'un pont"
+        ],
+        correctIndex: 0,
+        explanation: "La vidéo compare les sous-objectifs aux différents plats qui composent un repas afin de rendre concrète la progression vers le but final."
+      },
+      {
+        id: 8,
+        timestamp: "02:53",
+        question: "Parmi les éléments suivants, lequel est indispensable pour vérifier qu'un objectif spécifique est atteint ?",
+        options: [
+          "Une unanimité totale",
+          "Une date butoir précise",
+          "Un discours politique long",
+          "Un budget illimité"
+        ],
+        correctIndex: 1,
+        explanation: "Un objectif spécifique doit être quantifiable, facile à décrire et assorti d'une date butoir pour évaluer sa réussite."
+      },
+      {
+        id: 9,
+        timestamp: "03:24",
+        question: "Dans l'exemple en quatre étapes, quelle décision doit être prise par le conseil municipal d'ici janvier de l'année prochaine ?",
+        options: [
+          "Organiser une conférence de presse nationale",
+          "Publier le témoignage du conseiller culture",
+          "Voter une résolution sur l'accès Internet",
+          "Fixer définitivement l'augmentation d'avril"
+        ],
+        correctIndex: 2,
+        explanation: "À l'étape 3, le conseil municipal doit voter d'ici janvier une résolution reconnaissant l'accès à Internet comme un service clé et recommandant une hausse budgétaire."
+      },
+      {
+        id: 10,
+        timestamp: "04:39",
+        question: "Quel rôle joue la mobilisation de la communauté dans la stratégie de plaidoyer présentée à la fin ?",
+        options: [
+          "Réduire le rôle de la communication",
+          "Montrer l'attachement au numérique",
+          "Imposer un vote obligatoire aux usagers",
+          "Remplacer la préparation des arguments"
+        ],
+        correctIndex: 1,
+        explanation: "Mobiliser la communauté permet d'afficher le soutien des habitants à la bibliothèque et leur désir d'accéder aux technologies."
+      }
+    ];
+
+    // État de l'application
+    let userAnswers = new Array(quizData.length).fill(null);
+    let isSubmitted = false;
+    const letters = ["A", "B", "C", "D"];
+    const EMBED_URL = "https://www.youtube-nocookie.com/embed/8HI67teuyT8?rel=0";
+
+    // Références DOM
+    const questionsContainer = document.getElementById("questionsContainer");
+    const progressCounter = document.getElementById("progressCounter");
+    const progressFill = document.getElementById("progressFill");
+    const progressBar = document.getElementById("progressBar");
+    const submitBtn = document.getElementById("submitBtn");
+    const validationNotice = document.getElementById("validationNotice");
+    const resultsBanner = document.getElementById("resultsBanner");
+    const scoreCircle = document.getElementById("scoreCircle");
+    const scoreFraction = document.getElementById("scoreFraction");
+    const scorePercent = document.getElementById("scorePercent");
+    const resultsTitle = document.getElementById("resultsTitle");
+    const resultsMessage = document.getElementById("resultsMessage");
+    const topRestartBtn = document.getElementById("topRestartBtn");
+    const bottomRestartBtn = document.getElementById("bottomRestartBtn");
+    const toggleVideoBtn = document.getElementById("toggleVideoBtn");
+    const toggleVideoText = document.getElementById("toggleVideoText");
+    const videoEmbedWrapper = document.getElementById("videoEmbedWrapper");
+    const youtubeIframe = document.getElementById("youtubeIframe");
+
+    /**
+     * Gestion de l'affichage/masquage du lecteur vidéo intégré
+     */
+    toggleVideoBtn.addEventListener("click", () => {
+      const isOpen = videoEmbedWrapper.classList.toggle("open");
+      toggleVideoBtn.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) {
+        if (!youtubeIframe.getAttribute("src")) {
+          youtubeIframe.setAttribute("src", EMBED_URL);
+        }
+        toggleVideoText.textContent = "Masquer la vidéo";
+      } else {
+        toggleVideoText.textContent = "Afficher la vidéo";
+      }
+    });
+
+    /**
+     * Génère et affiche toutes les cartes de questions dans l'ordre chronologique
+     */
+    function renderQuiz() {
+      questionsContainer.innerHTML = "";
+
+      quizData.forEach((item, qIndex) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.id = `question-card-${qIndex}`;
+
+        // En-tête de la carte (numéro + repère temporel caché avant validation)
+        const header = document.createElement("div");
+        header.className = "question-header";
+        header.innerHTML = `
+          <span class="question-number">Question ${item.id} / ${quizData.length}</span>
+          <span class="timestamp-badge" id="timestamp-${qIndex}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Repère vidéo : ${item.timestamp}
+          </span>
+        `;
+
+        // Énoncé de la question
+        const title = document.createElement("h3");
+        title.className = "question-text";
+        title.textContent = item.question;
+
+        // Grille des 4 propositions (A, B, C, D)
+        const optionsGrid = document.createElement("div");
+        optionsGrid.className = "options-grid";
+        optionsGrid.setAttribute("role", "radiogroup");
+        optionsGrid.setAttribute("aria-label", `Choix pour la question ${item.id}`);
+
+        item.options.forEach((optText, optIndex) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.id = `q${qIndex}-opt${optIndex}`;
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", "false");
+
+          btn.innerHTML = `
+            <span class="option-letter">${letters[optIndex]}</span>
+            <span class="option-label">${optText}</span>
+            <span class="option-status-tag" id="q${qIndex}-tag${optIndex}"></span>
+          `;
+
+          btn.addEventListener("click", () => handleSelectOption(qIndex, optIndex));
+          optionsGrid.appendChild(btn);
+        });
+
+        // Encadré d'explication pédagogique (masqué jusqu'à la validation)
+        const explanationBox = document.createElement("div");
+        explanationBox.className = "explanation-box";
+        explanationBox.id = `explanation-${qIndex}`;
+        explanationBox.innerHTML = `
+          <div class="explanation-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>Explication</span>
+          </div>
+          <p>${item.explanation}</p>
+        `;
+
+        card.appendChild(header);
+        card.appendChild(title);
+        card.appendChild(optionsGrid);
+        card.appendChild(explanationBox);
+        questionsContainer.appendChild(card);
+      });
+
+      updateProgress();
+    }
+
+    /**
+     * Enregistre ou modifie le choix de l'élève avant validation
+     */
+    function handleSelectOption(qIndex, optIndex) {
+      if (isSubmitted) return;
+
+      userAnswers[qIndex] = optIndex;
+
+      // Mise à jour visuelle des boutons de cette question
+      const card = document.getElementById(`question-card-${qIndex}`);
+      card.classList.add("answered");
+      card.classList.remove("unanswered-warning");
+
+      quizData[qIndex].options.forEach((_, idx) => {
+        const btn = document.getElementById(`q${qIndex}-opt${idx}`);
+        const isSelected = idx === optIndex;
+        btn.classList.toggle("selected", isSelected);
+        btn.setAttribute("aria-checked", String(isSelected));
+      });
+
+      updateProgress();
+
+      // Masquer l'avertissement si toutes les questions sont désormais répondues
+      if (!userAnswers.includes(null)) {
+        validationNotice.classList.remove("visible");
+      }
+    }
+
+    /**
+     * Met à jour la barre de progression et le compteur en haut de page
+     */
+    function updateProgress() {
+      const answeredCount = userAnswers.filter((ans) => ans !== null).length;
+      const total = quizData.length;
+      const percentage = (answeredCount / total) * 100;
+
+      progressCounter.textContent = `${answeredCount} / ${total} répondues`;
+      progressFill.style.width = `${percentage}%`;
+      progressBar.setAttribute("aria-valuenow", String(answeredCount));
+    }
+
+    /**
+     * Valide le questionnaire, verrouille les choix et affiche la correction complète
+     */
+    function handleSubmitQuiz() {
+      if (isSubmitted) return;
+
+      // Vérifier si toutes les questions ont reçu une réponse
+      const firstUnansweredIndex = userAnswers.findIndex((ans) => ans === null);
+      if (firstUnansweredIndex !== -1) {
+        validationNotice.classList.add("visible");
+        userAnswers.forEach((ans, idx) => {
+          const card = document.getElementById(`question-card-${idx}`);
+          if (ans === null) {
+            card.classList.add("unanswered-warning");
+          }
+        });
+        const firstMissingCard = document.getElementById(`question-card-${firstUnansweredIndex}`);
+        firstMissingCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      isSubmitted = true;
+      validationNotice.classList.remove("visible");
+
+      let score = 0;
+
+      // Évaluation de chaque question
+      quizData.forEach((item, qIndex) => {
+        const userChoice = userAnswers[qIndex];
+        const isCorrect = userChoice === item.correctIndex;
+        if (isCorrect) score++;
+
+        // Afficher le repère temporel et l'explication
+        document.getElementById(`timestamp-${qIndex}`).classList.add("visible");
+        document.getElementById(`explanation-${qIndex}`).classList.add("visible");
+
+        // Verrouiller et colorer les options
+        item.options.forEach((_, optIndex) => {
+          const btn = document.getElementById(`q${qIndex}-opt${optIndex}`);
+          const tag = document.getElementById(`q${qIndex}-tag${optIndex}`);
+          btn.disabled = true;
+          btn.classList.remove("selected");
+
+          if (optIndex === item.correctIndex) {
+            btn.classList.add("correct-answer");
+            tag.textContent = "✓ Bonne réponse";
+          } else if (optIndex === userChoice && !isCorrect) {
+            btn.classList.add("wrong-answer");
+            tag.textContent = "✗ Votre choix";
+          }
+        });
+      });
+
+      // Calcul du score et affichage du bilan pédagogique
+      const percent = Math.round((score / quizData.length) * 100);
+      scoreFraction.textContent = `${score}/${quizData.length}`;
+      scorePercent.textContent = `${percent} %`;
+
+      scoreCircle.classList.remove("excellent", "average", "low");
+      if (score >= 8) {
+        scoreCircle.classList.add("excellent");
+        resultsTitle.textContent = "Excellent travail !";
+        resultsMessage.textContent = "Vous avez parfaitement saisi les étapes essentielles pour définir un objectif global, des objectifs spécifiques et des stratégies de plaidoyer.";
+      } else if (score >= 5) {
+        scoreCircle.classList.add("average");
+        resultsTitle.textContent = "Bon effort de compréhension !";
+        resultsMessage.textContent = "Vous avez compris les idées principales de la vidéo. Relisez les explications et les repères temporels ci-dessous pour consolider les points manqués.";
+      } else {
+        scoreCircle.classList.add("low");
+        resultsTitle.textContent = "À retravailler avec la vidéo";
+        resultsMessage.textContent = "N'hésitez pas à visionner la vidéo une seconde fois en vous aidant des repères temporels indiqués dans la correction avant de recommencer.";
+      }
+
+      resultsBanner.classList.add("visible");
+      submitBtn.style.display = "none";
+      bottomRestartBtn.style.display = "inline-flex";
+
+      // Défilement fluide vers le score global en haut de page
+      resultsBanner.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    /**
+     * Réinitialise complètement l'activité tout en conservant l'ordre chronologique
+     */
+    function handleRestartQuiz() {
+      isSubmitted = false;
+      userAnswers = new Array(quizData.length).fill(null);
+
+      resultsBanner.classList.remove("visible");
+      validationNotice.classList.remove("visible");
+      submitBtn.style.display = "inline-flex";
+      bottomRestartBtn.style.display = "none";
+
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Écouteurs d'événements principaux
+    submitBtn.addEventListener("click", handleSubmitQuiz);
+    topRestartBtn.addEventListener("click", handleRestartQuiz);
+    bottomRestartBtn.addEventListener("click", handleRestartQuiz);
+
+    // Initialisation au chargement
+    renderQuiz();
+  </script>
+</body>
+</html>
+```
